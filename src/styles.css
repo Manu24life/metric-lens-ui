@@ -1,1 +1,38 @@
-/* You can add global styles to this file, and also import other style files */
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/lumia/dm-sans.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Manrope;
+  src: url('/lumia/manrope.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --canvas: #f6f7f9;
+  --surface: #fff;
+  --muted: #f3f4f6;
+  --ink: #1f2937;
+  --secondary: #52606d;
+  --border: #d6dae1;
+  --outline: #6b7280;
+  --focus: #1d4ed8;
+  --heading-font: Manrope, 'Segoe UI', sans-serif;
+
+  color: var(--ink);
+  background: var(--canvas);
+  font: 14px/1.5 'DM Sans', 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, p, h1, h2, h3, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; }
+button, textarea { font: inherit; }
+small { font-size: 12px; }
