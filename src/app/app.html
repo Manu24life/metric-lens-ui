@@ -14,9 +14,19 @@
       <p class="eyebrow">Workspace</p>
       <ul class="navigation">
         @for (item of navigation; track item.label) {
-          <li [attr.aria-current]="item.current ? 'page' : null">
-            <img [src]="'lumia/' + item.icon + '.svg'" width="20" height="20" alt="" />
-            <span>{{ item.label }}</span>
+          <li>
+            @if (item.path !== null) {
+              <a [routerLink]="item.path" routerLinkActive="current"
+                 [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
+                <img [src]="'lumia/' + item.icon + '.svg'" width="20" height="20" alt="" />
+                <span>{{ item.label }}</span>
+              </a>
+            } @else {
+              <span class="nav-item">
+                <img [src]="'lumia/' + item.icon + '.svg'" width="20" height="20" alt="" />
+                <span>{{ item.label }}</span>
+              </span>
+            }
           </li>
         }
       </ul>
@@ -27,7 +37,7 @@
         <img src="lumia/sparkles.svg" width="20" height="20" alt="" />
         <h2>Le risposte partono<br />da buone domande.</h2>
         <p>Esplora vendite e funnel<br />in un unico spazio.</p>
-        <span class="accent">Come funziona</span>
+        <a class="accent" routerLink="/origini-dati" fragment="qualita-dati">Come funziona</a>
       </div>
 
       <div class="profile">
@@ -45,7 +55,7 @@
       <div class="breadcrumbs" aria-label="Percorso">
         <span>Workspace</span>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">Nuova analisi</span>
+        <span aria-current="page">{{ section() }}</span>
       </div>
       <div class="topbar-status">
         <span class="badge">Dati dimostrativi</span>
@@ -54,75 +64,7 @@
     </header>
 
     <main class="content">
-      <section class="hero" aria-labelledby="page-title">
-        <p class="eyebrow accent">Il tuo spazio di analisi</p>
-        <h1 id="page-title">Una domanda.<br />Nuove prospettive.</h1>
-        <p>Chiedi ai tuoi dati. Trova la storia dietro i numeri.</p>
-      </section>
-
-      <section class="composer" aria-labelledby="composer-label">
-        <label id="composer-label" class="composer-label accent" for="analysis-question">
-          <img src="lumia/sparkles.svg" width="20" height="20" alt="" />
-          La tua prossima intuizione inizia qui
-        </label>
-        <textarea id="analysis-question" rows="2" [value]="initialQuestion"></textarea>
-        <div class="composer-toolbar">
-          <div class="sources">
-            <img src="lumia/database.png" width="22" height="22" alt="" />
-            <span>Brazilian E-Commerce</span>
-            <span class="badge">+ Marketing Funnel</span>
-          </div>
-          <button type="button" disabled>Genera report</button>
-        </div>
-      </section>
-
-      <ul class="suggestions" aria-label="Domande suggerite">
-        @for (suggestion of suggestions; track suggestion) {
-          <li>
-            <img src="lumia/sparkles.svg" width="20" height="20" alt="" />
-            {{ suggestion }}
-          </li>
-        }
-      </ul>
-
-      <section class="examples" aria-labelledby="examples-title">
-        <div class="examples-heading">
-          <div>
-            <h2 id="examples-title">Riparti da un'intuizione</h2>
-            <p>Tre prospettive per esplorare il tuo business.</p>
-          </div>
-          <span class="accent">Tutti i report</span>
-        </div>
-
-        <div class="report-grid">
-          @for (preview of previews; track preview.title) {
-            <article class="report-card">
-              <div class="report-chart">
-                <p class="eyebrow">Report Explorer</p>
-                <div class="report-chart-graphic">
-                  <img src="lumia/report-trend.svg" width="280" height="88" alt="" />
-                </div>
-              </div>
-              <div class="report-copy">
-                <p class="eyebrow accent">{{ preview.category }}</p>
-                <h3>{{ preview.title }}</h3>
-                <p>{{ preview.description }}</p>
-                <small>Dati di esempio · 2018</small>
-              </div>
-            </article>
-          }
-        </div>
-      </section>
-
-      <section class="confidence" aria-labelledby="confidence-title">
-        <img src="lumia/lock.svg" width="20" height="20" alt="" />
-        <div>
-          <h2 id="confidence-title" class="accent">Il contesto giusto rende i dati più utili.</h2>
-          <p>Fonti, definizioni degli indicatori e regole di pulizia sempre consultabili.</p>
-        </div>
-        <span class="accent">Esplora le fonti</span>
-      </section>
-
+      <router-outlet />
       <footer class="footer">
         <span>lumia · Dati chiari. Decisioni consapevoli.</span>
         <span>Concept UI · valori illustrativi</span>

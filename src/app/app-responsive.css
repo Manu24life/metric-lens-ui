@@ -1,42 +1,19 @@
 @media (max-width: 1330px) {
   .content { padding-inline: 32px; }
-  .report-grid { width: 100%; }
-  .report-chart, .report-copy { min-width: 0; padding-inline: 16px; }
-  .report-chart-graphic { min-width: 0; overflow: clip; }
-}
-
-@media (max-width: 1170px) {
-  .report-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 900px) {
-  .workspace { grid-template-columns: 1fr; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
   .sidebar { gap: 16px; padding: 20px 24px 16px; }
   .workspace-name, .sidebar-bottom, .sidebar nav > p { display: none; }
   .navigation { display: flex; flex-wrap: wrap; margin-top: 0; }
-  .navigation li { display: flex; padding: 0 12px; }
+  .navigation a, .nav-item { display: flex; padding: 0 12px; }
   .topbar { min-height: 56px; padding-inline: 24px; }
   .content { padding: 24px; }
-}
-
-@media (max-width: 680px) {
-  .report-grid { grid-template-columns: 1fr; }
-  .composer { padding: 18px; }
-  .composer textarea { min-height: 5em; font-size: 20px; }
-  .composer-toolbar { flex-wrap: wrap; }
-  .composer button { margin-left: auto; }
-  .confidence { flex-wrap: wrap; }
-  .confidence > div { flex: 1 1 200px; }
-  .confidence > span { margin-left: 36px; }
 }
 
 @media (max-width: 420px) {
   .content, .sidebar, .topbar { padding-inline: 16px; }
   .topbar .avatar { display: none; }
   .breadcrumbs, .topbar { gap: 8px; }
-  .composer textarea { min-height: 6em; }
-}
-
-@media (max-width: 345px) {
-  .report-chart-graphic img { transform: scale(.88); transform-origin: left center; }
 }

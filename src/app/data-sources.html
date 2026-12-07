@@ -1,0 +1,86 @@
+<header class="detail-heading">
+  <div>
+    <p class="eyebrow accent">Il contesto dei tuoi dati</p>
+    <h1>Ogni risposta ha un'origine.</h1>
+    <p class="subtitle">Dataset, qualità e definizioni: le fondamenta dell'analisi.</p>
+  </div>
+  <button class="action action-primary" disabled>Aggiungi sorgente</button>
+</header>
+
+<div class="two-panels">
+  @for (source of sources; track source.name) {
+    <article class="panel source-card">
+      <img src="lumia/database.png" width="22" height="22" alt="" />
+      <h2>{{ source.name }}</h2>
+      <p class="secondary subtitle">{{ source.description }}</p>
+      <div class="source-meta">
+        <span class="badge">Fonte di progetto</span>
+        <a class="accent" routerLink="/origini-dati" fragment="qualita-dati">Vedi dettagli</a>
+      </div>
+    </article>
+  }
+</div>
+
+<section class="panel" id="qualita-dati" aria-labelledby="preparation-title">
+  <header class="data-heading">
+    <div class="panel-heading">
+      <h2 id="preparation-title">Dal file alla conoscenza</h2>
+      <p>Il percorso di preparazione previsto dal progetto.</p>
+    </div>
+    <span class="badge">Modello proposto</span>
+  </header>
+
+  <ol class="pipeline">
+    @for (step of preparation; track step.title) {
+      <li><strong>{{ step.title }}</strong><small>{{ step.detail }}</small></li>
+    }
+  </ol>
+
+  <table class="quality-table" aria-label="Regole di qualità">
+    <colgroup><col class="rule-name" /><col class="rule-treatment" /><col /></colgroup>
+    <thead>
+      <tr>
+        <th scope="col" class="eyebrow">Regola di qualità</th>
+        <th scope="col" class="eyebrow">Trattamento previsto</th>
+        <th scope="col" class="eyebrow">Contesto</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (rule of rules; track rule.name) {
+        <tr>
+          <th scope="row">{{ rule.name }}</th>
+          <td>{{ rule.treatment }}</td>
+          <td>{{ rule.context }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <small>* Percentuale riportata nella consegna, da verificare sui file effettivi.</small>
+</section>
+
+<div class="two-panels">
+  <section class="panel context-card" aria-labelledby="integration-title">
+    <img src="lumia/sliders.svg" width="20" height="20" alt="" />
+    <h2 id="integration-title">Altre sorgenti,<br />un unico linguaggio.</h2>
+    <p class="secondary subtitle">CSV ed Excel · database e data warehouse · ERP e CRM · sistemi produttivi e di servizio.</p>
+    <p class="secondary">Fonti esterne: statistiche, meteo e calendari.</p>
+    <span class="badge">Estensioni previste</span>
+  </section>
+
+  <section class="panel context-card" aria-labelledby="access-title">
+    <img src="lumia/lock.svg" width="20" height="20" alt="" />
+    <h2 id="access-title">Solo i dati autorizzati.</h2>
+    <p class="secondary subtitle">Ogni persona vede i dati coerenti con il proprio ruolo e perimetro di accesso.</p>
+    <ul class="roles" aria-label="Ruoli">
+      @for (role of roles; track role) {
+        <li class="badge">{{ role }}</li>
+      }
+    </ul>
+    <span class="accent">Gestisci ruoli e permessi</span>
+  </section>
+</div>
+
+<p class="prototype-note secondary">
+  <img src="lumia/check.svg" width="20" height="20" alt="" />
+  <span>Le schermate rappresentano il concept del prodotto. Connessioni e valori sono illustrativi.</span>
+</p>

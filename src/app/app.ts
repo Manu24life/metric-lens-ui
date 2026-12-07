@@ -1,42 +1,29 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { filter, map } from 'rxjs';
 
 @Component({
   selector: 'app-root',
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './app.html',
   styleUrls: ['./app.css', './app-responsive.css'],
 })
 export class App {
-  protected readonly initialQuestion =
-    'Come sono andate le vendite nel 2018?\nMostra il trend mensile e le categorie principali.';
+  private readonly router = inject(Router);
 
   protected readonly navigation = [
-    { label: 'Nuova analisi', icon: 'sparkles', current: true },
-    { label: 'I miei report', icon: 'report', current: false },
-    { label: 'Origini dati', icon: 'sliders', current: false },
-    { label: 'Indicatori', icon: 'chart', current: false },
+    { label: 'Nuova analisi', icon: 'sparkles', path: '/' },
+    { label: 'I miei report', icon: 'report', path: '/report' },
+    { label: 'Origini dati', icon: 'sliders', path: '/origini-dati' },
+    { label: 'Indicatori', icon: 'chart', path: null },
   ];
 
-  protected readonly suggestions = [
-    'Andamento delle vendite',
-    'Conversione del funnel',
-    'Puntualità delle consegne',
-  ];
-
-  protected readonly previews = [
-    {
-      category: 'Performance',
-      title: 'Il ritmo delle vendite',
-      description: 'Volumi, valore degli ordini e categorie.',
-    },
-    {
-      category: 'Marketing Funnel',
-      title: 'Dal contatto al contratto',
-      description: 'Lead, conversioni e canali di acquisizione.',
-    },
-    {
-      category: 'Customer Experience',
-      title: 'Ogni consegna conta',
-      description: 'Puntualità e andamento delle consegne.',
-    },
-  ];
+  protected readonly section = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map(() => this.router.routerState.snapshot.root.firstChild?.data['section'] ?? 'Nuova analisi'),
+    ),
+    { initialValue: 'Nuova analisi' },
+  );
 }

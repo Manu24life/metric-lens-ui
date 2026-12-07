@@ -1,0 +1,74 @@
+<section class="hero" aria-labelledby="page-title">
+  <p class="eyebrow accent">Il tuo spazio di analisi</p>
+  <h1 id="page-title">Una domanda.<br />Nuove prospettive.</h1>
+  <p>Chiedi ai tuoi dati. Trova la storia dietro i numeri.</p>
+</section>
+
+<section class="composer" aria-labelledby="composer-label">
+  <label id="composer-label" class="composer-label accent" for="analysis-question">
+    <img src="lumia/sparkles.svg" width="20" height="20" alt="" />
+    La tua prossima intuizione inizia qui
+  </label>
+  <textarea id="analysis-question" rows="2" [value]="initialQuestion"></textarea>
+  <div class="composer-toolbar">
+    <div class="sources">
+      <img src="lumia/database.png" width="22" height="22" alt="" />
+      <span>Brazilian E-Commerce</span>
+      <span class="badge">+ Marketing Funnel</span>
+    </div>
+    <a class="action action-primary" routerLink="/report" title="Apri il report dimostrativo">Genera report</a>
+  </div>
+</section>
+
+<ul class="suggestions" aria-label="Domande suggerite">
+  @for (suggestion of suggestions; track suggestion) {
+    <li>
+      <img src="lumia/sparkles.svg" width="20" height="20" alt="" />
+      {{ suggestion }}
+    </li>
+  }
+</ul>
+
+<section class="examples" aria-labelledby="examples-title">
+  <div class="examples-heading">
+    <div>
+      <h2 id="examples-title">Riparti da un'intuizione</h2>
+      <p>Tre prospettive per esplorare il tuo business.</p>
+    </div>
+    <a class="accent" routerLink="/report">Tutti i report</a>
+  </div>
+
+  <div class="report-grid">
+    @for (preview of previews; track preview.title) {
+      <article class="report-card">
+        <div class="report-chart">
+          <p class="eyebrow">Report Explorer</p>
+          <div class="report-chart-graphic">
+            <img src="lumia/report-trend.svg" width="280" height="88" alt="" />
+          </div>
+        </div>
+        <div class="report-copy">
+          <p class="eyebrow accent">{{ preview.category }}</p>
+          <h3>
+            @if (preview.reportLink) {
+              <a [routerLink]="preview.reportLink" [fragment]="preview.reportFragment">{{ preview.title }}</a>
+            } @else {
+              {{ preview.title }}
+            }
+          </h3>
+          <p>{{ preview.description }}</p>
+          <small>Dati di esempio · 2018</small>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="confidence" aria-labelledby="confidence-title">
+  <img src="lumia/lock.svg" width="20" height="20" alt="" />
+  <div>
+    <h2 id="confidence-title" class="accent">Il contesto giusto rende i dati più utili.</h2>
+    <p>Fonti, definizioni degli indicatori e regole di pulizia sempre consultabili.</p>
+  </div>
+  <a class="accent" routerLink="/origini-dati">Esplora le fonti</a>
+</section>

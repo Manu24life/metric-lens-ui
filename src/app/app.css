@@ -14,19 +14,19 @@
   background: var(--surface);
 }
 
-.brand, .profile, .composer-label, .sources {
+.brand, .profile {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.brand, h1, .hint h2, .examples h2, h3 {
+.brand, .hint h2 {
   font: 600 1em/1.25 var(--heading-font);
   letter-spacing: -.03em;
 }
 
 .brand { font-size: 36px; }
-.workspace-name, .badge, .navigation li, .suggestions li { border-radius: 8px; }
+.workspace-name, .navigation a, .nav-item { border-radius: 8px; }
 .workspace-name {
   display: grid;
   gap: 4px;
@@ -35,14 +35,10 @@
 }
 
 .workspace-name p, .profile p { font-weight: 500; }
-small, .eyebrow, .breadcrumbs, .hint p, .hero > p:last-child,
-.sources, .suggestions, .examples-heading p, .report-copy > p, .confidence p, .footer {
-  color: var(--secondary);
-}
+.workspace-name small, .profile small, .breadcrumbs, .hint p, .footer { color: var(--secondary); }
 
-.eyebrow { font-size: 11px; font-weight: 500; text-transform: uppercase; }
 .navigation { display: grid; gap: 8px; margin-top: 8px; }
-.navigation li {
+.navigation a, .nav-item {
   display: grid;
   grid-template-columns: 20px minmax(0, 154px);
   align-items: center;
@@ -51,7 +47,7 @@ small, .eyebrow, .breadcrumbs, .hint p, .hero > p:last-child,
 }
 
 .navigation span { text-align: center; }
-.navigation [aria-current], .hint, .badge, .avatar, .report-chart, .confidence {
+.navigation .current, .navigation a:hover, .hint, .avatar {
   background: var(--muted);
 }
 
@@ -86,90 +82,8 @@ small, .eyebrow, .breadcrumbs, .hint p, .hero > p:last-child,
 .breadcrumbs { font-size: 13px; }
 .breadcrumbs [aria-current] { color: var(--ink); font-weight: 500; }
 .topbar .avatar { width: 32px; height: 32px; font-size: 11px; }
-.badge, .avatar, .accent, .report-copy .accent { color: var(--focus); font-weight: 500; }
-.badge { display: inline-block; padding: 6px 12px; font-size: 12px; white-space: nowrap; }
+.avatar { color: var(--focus); font-weight: 500; }
 .content { display: grid; gap: 24px; padding: 40px 48px 32px; }
-.hero { display: grid; gap: 16px; min-height: 191px; padding-bottom: 8px; }
-h1 { font-size: clamp(32px, 4vw, 44px); }
-.hero > p:last-child { font-size: 16px; }
 
-.composer {
-  display: grid;
-  gap: 24px;
-  padding: 24px;
-  border: 1px solid var(--outline);
-  border-radius: 16px;
-  background: var(--surface);
-}
-
-.composer-label { gap: 8px; }
-.composer textarea {
-  display: block;
-  width: 100%;
-  min-height: 70px;
-  padding: 0;
-  border: 0;
-  border-radius: 4px;
-  resize: none;
-  color: var(--ink);
-  background: transparent;
-  font-size: 23px;
-}
-
-.composer textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-.composer-toolbar, .examples-heading, .confidence, .footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-}
-
-.composer-toolbar { padding-top: 24px; border-top: 1px solid var(--border); }
-.sources { flex-wrap: wrap; font-weight: 500; }
-.composer button {
-  flex: none;
-  min-height: 44px;
-  padding: 0 20px;
-  border: 1px solid var(--ink);
-  border-radius: 8px;
-  color: var(--surface);
-  background: var(--ink);
-  opacity: 1;
-}
-
-.suggestions { display: flex; flex-wrap: wrap; gap: 12px; }
-.suggestions li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 16px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-}
-
-.examples { display: grid; gap: 24px; }
-.examples h2 { margin-bottom: 6px; font-size: 20px; }
-.report-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  width: calc(100% - 4px);
-}
-
-.report-card {
-  min-height: 307px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: clip;
-  background: var(--surface);
-}
-
-.report-chart, .report-copy { display: grid; gap: 12px; padding: 20px 24px; }
-.report-chart { padding-bottom: 0; }
-.report-chart-graphic { height: 88px; }
-.report-copy h3 { font-size: 18px; }
-.report-copy small { padding-top: 12px; border-top: 1px solid var(--border); }
-.confidence { justify-content: flex-start; min-height: 89px; padding: 20px 24px; border-radius: 16px; }
-.confidence h2 { margin-bottom: 5px; font-size: 15px; }
-.confidence > span { margin-left: auto; white-space: nowrap; }
-.footer { padding-top: 16px; font-size: 12px; }
+router-outlet { display: none; }
+.footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; font-size: 12px; }

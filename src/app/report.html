@@ -1,0 +1,125 @@
+<header class="detail-heading">
+  <div>
+    <p class="eyebrow accent">Report analitico · E-Commerce</p>
+    <h1 id="panoramica">Il ritmo delle vendite</h1>
+    <p class="subtitle">Gennaio–agosto 2018 · Tutto il Brasile · BRL</p>
+  </div>
+  <div class="detail-actions">
+    <button class="action" disabled>Salva report</button>
+    <button class="action" disabled>Esporta</button>
+  </div>
+</header>
+
+<section class="panel original-question" aria-label="Domanda originale">
+  <img src="lumia/sparkles.svg" width="20" height="20" alt="" />
+  <p>Come sono andate le vendite nel 2018? Mostra il trend mensile e le categorie principali.</p>
+  <a class="accent" routerLink="/" fragment="analysis-question">Modifica</a>
+</section>
+
+<div class="report-toolbar">
+  <nav class="section-links" aria-label="Sezioni del report">
+    <a class="accent" routerLink="/report" fragment="panoramica">Panoramica</a>
+    <a routerLink="/report" fragment="dati">Dati</a>
+    <a routerLink="/report" fragment="metodo">Metodo</a>
+  </nav>
+  <div class="detail-actions">
+    <button class="action" disabled>Gen–Ago 2018</button>
+    <button class="action" disabled>Tutto il Brasile</button>
+  </div>
+</div>
+
+<ul class="kpi-grid" aria-label="Indicatori principali">
+  @for (kpi of kpis; track kpi.label) {
+    <li class="panel kpi">
+      <p class="secondary">{{ kpi.label }}</p>
+      <strong>{{ kpi.value }}</strong>
+      <small>{{ kpi.detail }}</small>
+    </li>
+  }
+</ul>
+
+<div class="chart-grid" id="dati">
+  <section class="panel sales" aria-labelledby="sales-heading">
+    <header class="sales-heading">
+      <div class="panel-heading">
+        <h2 id="sales-heading">Il ritmo delle vendite</h2>
+        <p>Valore articoli · spedizione esclusa</p>
+      </div>
+      <span class="badge">2018</span>
+    </header>
+    <figure>
+      <div class="chart-scroll" tabindex="0" role="region" aria-label="Grafico mensile delle vendite">
+        <div class="chart-canvas">
+          <img src="lumia/sales-curve.svg" width="606" height="230"
+               alt="Andamento delle vendite da gennaio ad agosto 2018, con il picco evidenziato in blu." />
+          <div class="chart-ticks" aria-hidden="true">
+            @for (tick of ticks; track tick) { <span>{{ tick }}</span> }
+          </div>
+          <div class="chart-months" aria-hidden="true">
+            @for (month of months; track month) { <span>{{ month }}</span> }
+          </div>
+          <p class="chart-peak accent">Picco: agosto · 1,32 M BRL</p>
+        </div>
+      </div>
+      <figcaption class="secondary">Grigio: andamento · Blu: picco del periodo</figcaption>
+    </figure>
+  </section>
+
+  <section class="panel categories" aria-labelledby="category-title">
+    <div class="panel-heading">
+      <h2 id="category-title">Categorie in evidenza</h2>
+      <p>Quota del valore delle vendite</p>
+    </div>
+    <ul class="category-comparison">
+      @for (category of categories; track category.name; let first = $first) {
+        <li>
+          <div class="category-label"><span>{{ category.name }}</span><strong>{{ category.value }}</strong></div>
+          <div class="bar" aria-hidden="true">
+            <span [class.highlight]="first" [style.width.%]="category.share"></span>
+          </div>
+        </li>
+      }
+    </ul>
+    <small>In evidenza: Salute e bellezza · 28% del totale.</small>
+  </section>
+</div>
+
+<aside class="insight">
+  <img src="lumia/sparkles.svg" width="20" height="20" alt="" />
+  <div>
+    <h2 class="accent">Una prospettiva in più</h2>
+    <p>Vendite: +51,7% da gennaio ad agosto. Il blu evidenzia il picco del periodo e la prima categoria; il grigio mantiene il contesto.</p>
+  </div>
+</aside>
+
+<div class="two-panels">
+  <section class="panel funnel" id="funnel" aria-labelledby="funnel-title">
+    <div class="panel-heading">
+      <h2 id="funnel-title">Dal contatto al contratto</h2>
+      <p>Funnel B2B dei venditori · esempio</p>
+    </div>
+    <ul>
+      @for (step of funnel; track step.label; let last = $last) {
+        <li>
+          <span class="secondary">{{ step.label }}</span>
+          <div class="bar" aria-hidden="true">
+            <span [class.highlight]="last" [style.width.%]="step.share"></span>
+          </div>
+          <strong [class.accent]="last">{{ step.count }}</strong>
+        </li>
+      }
+    </ul>
+    <small>840 contratti su 9.000 lead · conversione 9,3%.<br />Funnel B2B, distinto dagli acquisti dei clienti.</small>
+  </section>
+
+  <section class="panel" id="metodo" aria-labelledby="method-title">
+    <div class="panel-heading">
+      <h2 id="method-title">Dietro i numeri</h2>
+      <p>Definizioni e provenienza</p>
+    </div>
+    <p class="report-datasets">Brazilian E-Commerce + Marketing Funnel</p>
+    <p class="secondary subtitle">Null e Unknown sono uniti in “Non disponibile”. Other rimane una categoria distinta.</p>
+    <a class="accent" routerLink="/origini-dati" fragment="qualita-dati">Consulta il metodo</a>
+    <span class="badge">Dati illustrativi</span>
+  </section>
+</div>
