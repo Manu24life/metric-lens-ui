@@ -1,0 +1,17 @@
+<section class="panel" aria-labelledby="category-title">
+  <div class="panel-heading">
+    <h2 id="category-title">Categorie in evidenza</h2>
+    <p>Quota del valore delle vendite</p>
+  </div>
+  <ul class="category-comparison">
+    @for (category of categories; track category.name; let first = $first) {
+      <li>
+        <div class="category-label"><span>{{ category.name }}</span><strong>{{ category.value }}</strong></div>
+        <div class="bar" aria-hidden="true">
+          <span [class.highlight]="first" [style.width.%]="category.share"></span>
+        </div>
+      </li>
+    }
+  </ul>
+  <small>In evidenza: Salute e bellezza · 28% del totale.</small>
+</section>

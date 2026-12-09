@@ -13,10 +13,10 @@
     <nav aria-label="Workspace">
       <p class="eyebrow">Workspace</p>
       <ul class="navigation">
-        @for (item of navigation; track item.label) {
+        @for (item of navigation.items; track item.label) {
           <li>
-            @if (item.path !== null) {
-              <a [routerLink]="item.path" routerLinkActive="current"
+            @if (item.link !== null) {
+              <a [routerLink]="item.link" routerLinkActive="current"
                  [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
                 <img [src]="'lumia/' + item.icon + '.svg'" width="20" height="20" alt="" />
                 <span>{{ item.label }}</span>
@@ -37,7 +37,7 @@
         <img src="lumia/sparkles.svg" width="20" height="20" alt="" />
         <h2>Le risposte partono<br />da buone domande.</h2>
         <p>Esplora vendite e funnel<br />in un unico spazio.</p>
-        <a class="accent" routerLink="/origini-dati" fragment="qualita-dati">Come funziona</a>
+        <a class="accent" [routerLink]="sections.dataSources.link" [fragment]="anchors.dataQuality">Come funziona</a>
       </div>
 
       <div class="profile">
@@ -55,10 +55,10 @@
       <div class="breadcrumbs" aria-label="Percorso">
         <span>Workspace</span>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">{{ section() }}</span>
+        <span aria-current="page">{{ navigation.section() }}</span>
       </div>
       <div class="topbar-status">
-        <span class="badge">Dati dimostrativi</span>
+        <span appBadge>Dati dimostrativi</span>
         <span class="avatar" aria-label="Analista demo">AM</span>
       </div>
     </header>

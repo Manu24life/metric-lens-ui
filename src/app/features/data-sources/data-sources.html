@@ -8,30 +8,30 @@
 </header>
 
 <div class="two-panels">
-  @for (source of sources; track source.name) {
+  @for (source of demo.sources; track source.name) {
     <article class="panel source-card">
       <img src="lumia/database.png" width="22" height="22" alt="" />
       <h2>{{ source.name }}</h2>
       <p class="secondary subtitle">{{ source.description }}</p>
       <div class="source-meta">
-        <span class="badge">Fonte di progetto</span>
-        <a class="accent" routerLink="/origini-dati" fragment="qualita-dati">Vedi dettagli</a>
+        <span appBadge>Fonte di progetto</span>
+        <a class="accent" [routerLink]="sections.dataSources.link" [fragment]="anchors.dataQuality">Vedi dettagli</a>
       </div>
     </article>
   }
 </div>
 
-<section class="panel" id="qualita-dati" aria-labelledby="preparation-title">
+<section class="panel" [id]="anchors.dataQuality" aria-labelledby="preparation-title">
   <header class="data-heading">
     <div class="panel-heading">
       <h2 id="preparation-title">Dal file alla conoscenza</h2>
       <p>Il percorso di preparazione previsto dal progetto.</p>
     </div>
-    <span class="badge">Modello proposto</span>
+    <span appBadge>Modello proposto</span>
   </header>
 
   <ol class="pipeline">
-    @for (step of preparation; track step.title) {
+    @for (step of demo.preparation; track step.title) {
       <li><strong>{{ step.title }}</strong><small>{{ step.detail }}</small></li>
     }
   </ol>
@@ -46,7 +46,7 @@
       </tr>
     </thead>
     <tbody>
-      @for (rule of rules; track rule.name) {
+      @for (rule of demo.rules; track rule.name) {
         <tr>
           <th scope="row">{{ rule.name }}</th>
           <td>{{ rule.treatment }}</td>
@@ -64,7 +64,7 @@
     <h2 id="integration-title">Altre sorgenti,<br />un unico linguaggio.</h2>
     <p class="secondary subtitle">CSV ed Excel · database e data warehouse · ERP e CRM · sistemi produttivi e di servizio.</p>
     <p class="secondary">Fonti esterne: statistiche, meteo e calendari.</p>
-    <span class="badge">Estensioni previste</span>
+    <span appBadge>Estensioni previste</span>
   </section>
 
   <section class="panel context-card" aria-labelledby="access-title">
@@ -72,8 +72,8 @@
     <h2 id="access-title">Solo i dati autorizzati.</h2>
     <p class="secondary subtitle">Ogni persona vede i dati coerenti con il proprio ruolo e perimetro di accesso.</p>
     <ul class="roles" aria-label="Ruoli">
-      @for (role of roles; track role) {
-        <li class="badge">{{ role }}</li>
+      @for (role of demo.roles; track role) {
+        <li appBadge>{{ role }}</li>
       }
     </ul>
     <span class="accent">Gestisci ruoli e permessi</span>

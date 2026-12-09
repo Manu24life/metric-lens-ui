@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
-import { routes } from './app.routes';
+import { routes } from '@core/app.routes';
 
 describe('Lumia workspace', () => {
   let fixture: ComponentFixture<App>;
@@ -27,6 +27,7 @@ describe('Lumia workspace', () => {
     await clickLink('Genera report');
     expect(view.querySelector('h1')?.textContent).toBe('Il ritmo delle vendite');
     expect(view.querySelector('.navigation [aria-current]')?.textContent).toContain('I miei report');
+    expect(view.querySelector('.breadcrumbs [aria-current]')?.textContent).toBe('I miei report');
 
     await clickLink('Modifica');
     expect(TestBed.inject(Router).url).toBe('/#analysis-question');

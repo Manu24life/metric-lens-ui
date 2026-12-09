@@ -12,15 +12,15 @@
 
 <section class="panel original-question" aria-label="Domanda originale">
   <img src="lumia/sparkles.svg" width="20" height="20" alt="" />
-  <p>Come sono andate le vendite nel 2018? Mostra il trend mensile e le categorie principali.</p>
-  <a class="accent" routerLink="/" fragment="analysis-question">Modifica</a>
+  <p>{{ demo.originalQuestion }}</p>
+  <a class="accent" [routerLink]="sections.analysis.link" [fragment]="anchors.analysisQuestion">Modifica</a>
 </section>
 
 <div class="report-toolbar">
   <nav class="section-links" aria-label="Sezioni del report">
-    <a class="accent" routerLink="/report" fragment="panoramica">Panoramica</a>
-    <a routerLink="/report" fragment="dati">Dati</a>
-    <a routerLink="/report" fragment="metodo">Metodo</a>
+    <a class="accent" [routerLink]="sections.report.link" fragment="panoramica">Panoramica</a>
+    <a [routerLink]="sections.report.link" fragment="dati">Dati</a>
+    <a [routerLink]="sections.report.link" fragment="metodo">Metodo</a>
   </nav>
   <div class="detail-actions">
     <button class="action" disabled>Gen–Ago 2018</button>
@@ -29,7 +29,7 @@
 </div>
 
 <ul class="kpi-grid" aria-label="Indicatori principali">
-  @for (kpi of kpis; track kpi.label) {
+  @for (kpi of demo.kpis; track kpi.label) {
     <li class="panel kpi">
       <p class="secondary">{{ kpi.label }}</p>
       <strong>{{ kpi.value }}</strong>
@@ -45,7 +45,7 @@
         <h2 id="sales-heading">Il ritmo delle vendite</h2>
         <p>Valore articoli · spedizione esclusa</p>
       </div>
-      <span class="badge">2018</span>
+      <span appBadge>2018</span>
     </header>
     <figure>
       <div class="chart-scroll" tabindex="0" role="region" aria-label="Grafico mensile delle vendite">
@@ -53,10 +53,10 @@
           <img src="lumia/sales-curve.svg" width="606" height="230"
                alt="Andamento delle vendite da gennaio ad agosto 2018, con il picco evidenziato in blu." />
           <div class="chart-ticks" aria-hidden="true">
-            @for (tick of ticks; track tick) { <span>{{ tick }}</span> }
+            @for (tick of demo.ticks; track tick) { <span>{{ tick }}</span> }
           </div>
           <div class="chart-months" aria-hidden="true">
-            @for (month of months; track month) { <span>{{ month }}</span> }
+            @for (month of demo.months; track month) { <span>{{ month }}</span> }
           </div>
           <p class="chart-peak accent">Picco: agosto · 1,32 M BRL</p>
         </div>
@@ -65,23 +65,11 @@
     </figure>
   </section>
 
-  <section class="panel categories" aria-labelledby="category-title">
-    <div class="panel-heading">
-      <h2 id="category-title">Categorie in evidenza</h2>
-      <p>Quota del valore delle vendite</p>
-    </div>
-    <ul class="category-comparison">
-      @for (category of categories; track category.name; let first = $first) {
-        <li>
-          <div class="category-label"><span>{{ category.name }}</span><strong>{{ category.value }}</strong></div>
-          <div class="bar" aria-hidden="true">
-            <span [class.highlight]="first" [style.width.%]="category.share"></span>
-          </div>
-        </li>
-      }
-    </ul>
-    <small>In evidenza: Salute e bellezza · 28% del totale.</small>
-  </section>
+  @defer (on idle) {
+    <app-report-categories />
+  } @placeholder {
+    <div class="panel category-placeholder" aria-hidden="true"></div>
+  }
 </div>
 
 <aside class="insight">
@@ -93,13 +81,13 @@
 </aside>
 
 <div class="two-panels">
-  <section class="panel funnel" id="funnel" aria-labelledby="funnel-title">
+  <section class="panel funnel" [id]="anchors.reportFunnel" aria-labelledby="funnel-title">
     <div class="panel-heading">
       <h2 id="funnel-title">Dal contatto al contratto</h2>
       <p>Funnel B2B dei venditori · esempio</p>
     </div>
     <ul>
-      @for (step of funnel; track step.label; let last = $last) {
+      @for (step of demo.funnel; track step.label; let last = $last) {
         <li>
           <span class="secondary">{{ step.label }}</span>
           <div class="bar" aria-hidden="true">
@@ -119,7 +107,7 @@
     </div>
     <p class="report-datasets">Brazilian E-Commerce + Marketing Funnel</p>
     <p class="secondary subtitle">Null e Unknown sono uniti in “Non disponibile”. Other rimane una categoria distinta.</p>
-    <a class="accent" routerLink="/origini-dati" fragment="qualita-dati">Consulta il metodo</a>
-    <span class="badge">Dati illustrativi</span>
+    <a class="accent" [routerLink]="sections.dataSources.link" [fragment]="anchors.dataQuality">Consulta il metodo</a>
+    <span appBadge>Dati illustrativi</span>
   </section>
 </div>

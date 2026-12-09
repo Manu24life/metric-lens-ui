@@ -1,0 +1,11 @@
+.category-comparison { display: grid; gap: 20px; }
+.category-comparison li { display: grid; gap: 8px; }
+.category-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--secondary);
+  font-size: 13px;
+}
+.category-label strong { color: var(--ink); font-weight: 500; white-space: nowrap; }

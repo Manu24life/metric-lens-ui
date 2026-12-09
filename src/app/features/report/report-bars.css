@@ -1,0 +1,3 @@
+.bar { height: 9px; border-radius: 4px; background: var(--canvas); }
+.bar span { display: block; height: 100%; border-radius: inherit; background: var(--outline); }
+.bar .highlight { background: var(--focus); }
