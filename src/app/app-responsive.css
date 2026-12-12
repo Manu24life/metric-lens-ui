@@ -4,10 +4,15 @@
 
 @media (max-width: 900px) {
   .workspace { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { gap: 16px; padding: 20px 24px 16px; }
+  .sidebar {
+    gap: 16px;
+    padding: 20px 24px 16px;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--border);
+  }
   .workspace-name, .sidebar-bottom, .sidebar nav > p { display: none; }
   .navigation { display: flex; flex-wrap: wrap; margin-top: 0; }
-  .navigation a, .nav-item { display: flex; padding: 0 12px; }
+  .navigation a, .nav-item { display: flex; }
   .topbar { min-height: 56px; padding-inline: 24px; }
   .content { padding: 24px; }
 }

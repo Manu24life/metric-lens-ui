@@ -11,7 +11,8 @@
   flex-direction: column;
   gap: 32px;
   padding: 32px 24px 24px;
-  background: var(--surface);
+  background: var(--sidebar);
+  border-inline-end: 1px solid var(--border);
 }
 
 .brand, .profile {
@@ -40,16 +41,25 @@
 .navigation { display: grid; gap: 8px; margin-top: 8px; }
 .navigation a, .nav-item {
   display: grid;
-  grid-template-columns: 20px minmax(0, 154px);
+  grid-template-columns: 20px minmax(0, 1fr);
+  padding-inline: 12px;
   align-items: center;
   gap: 8px;
   min-height: 42px;
 }
 
-.navigation span { text-align: center; }
-.navigation .current, .navigation a:hover, .hint, .avatar {
-  background: var(--muted);
+.navigation a:hover {
+  background: var(--border);
+  text-decoration: none;
 }
+.navigation a.current {
+  background: color-mix(in srgb, var(--sky) 36%, var(--surface));
+  box-shadow: inset 3px 0 var(--sky);
+  font-weight: 600;
+}
+.nav-item { color: var(--secondary); }
+.hint { background: var(--surface); }
+.avatar { background: var(--border); }
 
 .sidebar-bottom { display: grid; gap: 32px; margin-top: auto; }
 .hint { display: grid; gap: 16px; padding: 20px 16px; border-radius: 16px; }
@@ -76,6 +86,7 @@
   justify-content: space-between;
   min-height: 80px;
   padding: 0 40px;
+  border-bottom: 1px solid var(--border);
   background: var(--surface);
 }
 

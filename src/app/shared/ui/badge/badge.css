@@ -5,7 +5,7 @@
   padding: 6px 12px;
   border-radius: 8px;
   color: var(--focus);
-  background: var(--muted);
+  background: var(--sidebar);
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
